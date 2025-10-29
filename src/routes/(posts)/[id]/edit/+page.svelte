@@ -1,0 +1,50 @@
+<script lang="ts">
+	import type { ActionData, PageServerData } from "./$types";
+	import Alert from "$lib/components/alert.svelte";
+	import { enhance } from "$app/forms";
+
+	let { data, form }: { data: PageServerData; form: ActionData } = $props();
+</script>
+
+<svelte:head>
+	<title>Edit Post</title>
+</svelte:head>
+
+{#if form?.error}
+	<Alert>{@html form?.message}</Alert>
+{/if}
+
+<form method="post" enctype="multipart/form-data" use:enhance>
+	<input type="hidden" name="id" value={data.post?.id} />
+	<div class="mb-3">
+		<input
+			type="text"
+			name="title"
+			placeholder="Title"
+			value={data.post?.title}
+			class="input"
+		/>
+	</div>
+	<div class="mb-3">
+		<input type="file" name="file" accept="image/jpeg" />
+	</div>
+	<div class="mb-3">
+		<textarea
+			name="content"
+			rows={10}
+			value={data.post?.content}
+			class="textarea"
+		></textarea>
+	</div>
+	<div class="mb-3">
+		<input
+			type="text"
+			name="tagcsv"
+			placeholder="Tags"
+			value={data.post?.tagcsv.toString()}
+			class="input"
+		/>
+		<div class="mt-1 text-xs">Seperated by comma.</div>
+	</div>
+	<button type="submit" class="btn">Update</button>
+</form>
